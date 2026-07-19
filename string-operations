@@ -1,0 +1,95 @@
+#include <stdio.h>
+
+int main()
+{
+    char str[30], t, ch;
+    char *start, *end, *ptr, *ptr1;
+    int flag = 1, c = 0, c1 = 0;
+
+    printf("\t\t String operations using pointers\n\n");
+
+    printf("Enter string:");
+    scanf("%29s", str);
+
+    /* Find the last character once */
+    end = str;
+    while (*(end + 1) != '\0')
+        end++;
+
+    /* ---------------- Palindrome ---------------- */
+
+    printf("Palindrome\n");
+
+    start = str;
+    ptr = end;
+
+    while (start < ptr)
+    {
+        if (*start != *ptr)
+        {
+            flag = 0;
+            break;
+        }
+        start++;
+        ptr--;
+    }
+
+    if (flag)
+        printf("The given string is palindrome\n\n");
+    else
+        printf("The given string is not palindrome\n\n");
+
+    /* ---------------- Vowels ---------------- */
+
+    printf("Vowels\n");
+
+    for (ptr = str; *ptr != '\0'; ptr++)
+    {
+        if (*ptr == 'A' || *ptr == 'a' ||
+            *ptr == 'E' || *ptr == 'e' ||
+            *ptr == 'I' || *ptr == 'i' ||
+            *ptr == 'O' || *ptr == 'o' ||
+            *ptr == 'U' || *ptr == 'u')
+        {
+            c++;
+        }
+    }
+
+    printf("The count of vowels in given String: %d\n\n", c);
+
+    /* ---------------- Frequency ---------------- */
+
+    printf("Frequency of Character\n");
+
+    printf("Enter the character:");
+    scanf(" %c", &ch);
+
+    for (ptr1 = str; *ptr1 != '\0'; ptr1++)
+    {
+        if (*ptr1 == ch)
+            c1++;
+    }
+
+    printf("Frequency of Character %c is : %d\n\n", ch, c1);
+
+    /* ---------------- Reverse ---------------- */
+
+    printf("Reverse\n");
+
+    start = str;
+    ptr = end;
+
+    while (start < ptr)
+    {
+        t = *start;
+        *start = *ptr;
+        *ptr = t;
+
+        start++;
+        ptr--;
+    }
+
+    printf("The reverse string is:%s\n\n", str);
+
+    return 0;
+}
